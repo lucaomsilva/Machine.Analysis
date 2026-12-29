@@ -53,3 +53,14 @@ dkms.conf
 
 # debug information files
 *.dwo
+
+# Zephyr workspace: `make setup` downloads it again
+/.west/
+/.venv/
+/.zephyr-sdk/
+/.zephyr-sdk-tmp.*/
+/zephyr/
+/modules/
+
+# Build output
+/build/

@@ -1,0 +1,25 @@
+# west manifest: which Zephyr version and which modules this project uses.
+# `make setup` downloads them. To add a module, add its name to the allowlist
+# and run `make setup` again.
+
+manifest:
+  remotes:
+    - name: zephyrproject-rtos
+      url-base: https://github.com/zephyrproject-rtos
+
+  projects:
+    - name: zephyr
+      remote: zephyrproject-rtos
+      # A tag, not a branch: the same commit gives the same firmware.
+      revision: v4.5.1
+      import:
+        # Zephyr lists about 80 modules. Download only the ones in use.
+        name-allowlist:
+          - cmsis_6       # Arm Cortex-M33 core headers (RP2350)
+          - hal_espressif # ESP32-S3 drivers and radio
+          - hal_infineon  # Wi-Fi chip of the Pico 2 W, also drives its LED
+          - hal_rpi_pico  # RP2350 drivers
+          - hal_xtensa    # Xtensa core headers (ESP32-S3)
+
+  self:
+    path: app
